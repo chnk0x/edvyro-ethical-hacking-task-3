@@ -1,0 +1,4 @@
+F-07 | Redacted lab evidence summary
+Target: http://127.0.0.1:4871
+Observation: An authenticated student request to /admin/export returned HTTP 200 and account export data. All account details redacted.
+Source: evidence/proofs-before.txt and recorded lab observations

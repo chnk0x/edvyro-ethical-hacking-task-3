@@ -1,0 +1,4 @@
+F-17 | Redacted lab evidence summary
+Target: http://127.0.0.1:4871
+Observation: Unauthenticated GET /debug/config returned HTTP 200 and exposed debug configuration and internal metadata. Sensitive values redacted.
+Source: evidence/proofs-before.txt and recorded lab observations

@@ -1,0 +1,4 @@
+F-13 | Redacted lab evidence summary
+Target: http://127.0.0.1:4871
+Observation: A Markdown link using a javascript: URL scheme was rendered into an anchor element. No JavaScript execution attempted.
+Source: evidence/proofs-before.txt and recorded lab observations

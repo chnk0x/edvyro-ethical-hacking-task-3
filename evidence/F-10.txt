@@ -1,0 +1,4 @@
+F-10 | Redacted lab evidence summary
+Target: http://127.0.0.1:4871
+Observation: A harmless HTML marker supplied in the search query was reflected as HTML in the response instead of escaped text. No script execution attempted.
+Source: evidence/proofs-before.txt and recorded lab observations

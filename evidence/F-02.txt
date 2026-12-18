@@ -1,0 +1,4 @@
+F-02 | Redacted lab evidence summary
+Target: http://127.0.0.1:4871
+Observation: After 10 failed login attempts against a lab account, a subsequent correct login still returned HTTP 200. Finding: no effective login rate limit observed in this test.
+Source: evidence/proofs-before.txt and recorded lab observations

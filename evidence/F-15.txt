@@ -1,0 +1,4 @@
+F-15 | Redacted lab evidence summary
+Target: http://127.0.0.1:4871
+Observation: Response headers lacked expected browser security headers including Content-Security-Policy and X-Content-Type-Options.
+Source: evidence/proofs-before.txt and recorded lab observations

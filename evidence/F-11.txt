@@ -1,0 +1,4 @@
+F-11 | Redacted lab evidence summary
+Target: http://127.0.0.1:4871
+Observation: A harmless HTML marker submitted as a comment was later rendered as HTML in the notice page. No script execution attempted.
+Source: evidence/proofs-before.txt and recorded lab observations

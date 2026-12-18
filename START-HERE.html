@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>OWASP Web Testing Lab - EdVyro project pack</title>
+<style>
+:root{--ink:#20152b;--copy:#4f5869;--accent:#6d28d9;--soft:#f4effc;--line:#e4dcef}
+*{box-sizing:border-box}
+body{margin:0;background:#faf8fd;color:var(--ink);font:16px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{width:min(860px,calc(100% - 28px));margin:28px auto 56px}
+header{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+header svg{width:46px;height:46px;flex:none}
+header span{font-weight:800;color:#4c1d95;letter-spacing:.01em}
+article{background:#fff;border:1px solid var(--line);border-radius:22px;padding:clamp(20px,5vw,42px)}
+.eyebrow{font-size:.78rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-size:clamp(1.9rem,5.5vw,2.8rem);line-height:1.08;margin:8px 0 12px;text-wrap:balance}
+h2{font-size:1.2rem;margin:34px 0 10px;padding-top:18px;border-top:1px solid var(--line)}
+p,li,td{color:var(--copy)}
+strong{color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 4px}
+.chips span{padding:6px 11px;border-radius:999px;background:var(--soft);color:#4c1d95;font-weight:700;font-size:.85rem}
+.brief{background:var(--soft);border-radius:16px;padding:4px 20px;border-left:4px solid var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:.93rem}
+td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{width:38%;word-break:break-word}
+code{font:600 .86rem ui-monospace,Consolas,monospace;color:#3b0764}
+ol,ul{padding-left:22px} li{margin:6px 0}
+.checklist li::marker{content:"\2610  ";color:var(--accent)}
+.submit{border:2px solid var(--accent);border-radius:16px;padding:6px 20px}
+footer{margin-top:22px;font-size:.85rem;color:#6b7280}
+footer a,article a{color:var(--accent)}
+@media print{body{background:#fff}main{width:100%;margin:0}article{border:0;padding:0}h2{break-after:avoid}}
+</style></head>
+<body><main>
+<header><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24"><g fill="#1364d8"><path d="M5 10a7 7 0 0 1 14 0v5a7 7 0 1 1-14 0z" opacity=".5"/><path d="M9.75 15.5a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 0 1.5h-3a.75.75 0 0 1-.75-.75m.75-5.75a.75.75 0 0 0 0 1.5h3a.75.75 0 0 0 0-1.5zm6.916-7.126a.75.75 0 1 0-.832-1.248l-2.786 1.857a7 7 0 0 1 1.674.687zm1.414 5.834a7 7 0 0 0-.477-1.402l.07-.033l1.798-.72a.75.75 0 1 1 .557 1.393l-1.797.72q-.075.03-.151.042M19 13.75h3a.75.75 0 0 0 0-1.5h-3zm-1.058 4.952q.369-.589.616-1.25a.8.8 0 0 1 .22.052l2 .8a.75.75 0 0 1-.556 1.393l-2-.8a.75.75 0 0 1-.28-.195m-12.5-1.25q.247.661.616 1.25a.75.75 0 0 1-.28.195l-2 .8a.75.75 0 1 1-.557-1.393l2-.8a.8.8 0 0 1 .22-.052M5 12.25H2a.75.75 0 0 0 0 1.5h3zm.648-5.194a7 7 0 0 0-.478 1.402a1 1 0 0 1-.15-.042l-1.798-.72a.75.75 0 0 1 .557-1.392l1.797.719q.038.014.072.033m2.88-3.136L6.584 2.624a.75.75 0 0 1 .832-1.248l2.786 1.857a7 7 0 0 0-1.674.687"/></g></svg>
+<span>EdVyro project pack</span></header>
+<article>
+<div class="eyebrow">Ethical Hacking &middot; Task 3</div>
+<h1>OWASP Web Testing Lab</h1>
+<p>Test selected OWASP risks in the authorized training application and document evidence without exposing reusable attack targets.</p>
+<div class="chips"><span>Beginner-friendly</span><span>4–6 hours</span><span>27 files</span><span>Pack 2026.12</span></div>
+<h2>The brief</h2>
+<div class="brief"><p>Your map from Task 2 says where to look; now you find out what is real. Work through the test cards for <strong>authentication, access control, input handling and security headers</strong> on your lab target, confirm what you can with the smallest harmless proof, and record what you tried even when nothing was wrong.</p><p>For every confirmed finding you explain the business impact in plain words, the root cause in the code, and a specific fix, and you write a proof test that fails now, so that Task 4 can show the fix works.</p><p>Authorized, local practice only: test only the lab you set up on your own computer or virtual machine, never scan or probe any other address, and keep real names, passwords and personal data out of everything you submit.</p></div>
+<h2>What is in this pack</h2>
+<table><tr><td><code>practice-target/README.md</code></td><td>Start here for the practice target: safety rules, how to run it, test accounts and routes.</td></tr><tr><td><code>practice-target/package.json</code></td><td>Node.js project file: Express is the only dependency.</td></tr><tr><td><code>practice-target/server.js</code></td><td>Starts the target on http://localhost:4871, reachable only from your computer.</td></tr><tr><td><code>practice-target/src/app.js</code></td><td>The routes: login, notices, comments, search, files, profile, admin export.</td></tr><tr><td><code>practice-target/src/views.js</code></td><td>The HTML pages.</td></tr><tr><td><code>practice-target/src/data.js</code></td><td>Seed data: fictional users, notices and comments.</td></tr><tr><td><code>practice-target/vendor/markdown-lite/index.js</code></td><td>A small Markdown library copied into the project (version 0.9.1).</td></tr><tr><td><code>practice-target/vendor/markdown-lite/package.json</code></td><td>The copied library&#x27;s package file (its version number).</td></tr><tr><td><code>practice-target/vendor/markdown-lite/CHANGELOG.md</code></td><td>The copied library&#x27;s change history.</td></tr><tr><td><code>practice-target/public/style.css</code></td><td>Styles for the notice board.</td></tr><tr><td><code>practice-target/uploads/timetable-dec.txt</code></td><td>A sample file served by /files.</td></tr><tr><td><code>practice-target/uploads/exam-rules.txt</code></td><td>A sample file served by /files.</td></tr><tr><td><code>practice-target/.env.example</code></td><td>Example settings for local runs.</td></tr><tr><td><code>practice-target/.gitignore</code></td><td>Keeps node_modules, .env and logs out of Git.</td></tr><tr><td><code>practice-target/test/smoke.test.js</code></td><td>10 smoke tests: features that must keep working after your fixes.</td></tr><tr><td><code>practice-target/test/retest.example.test.js</code></td><td>Two example retests that fail before a fix and pass after it.</td></tr><tr><td><code>scripts/check-isolation.js</code></td><td>Proves the lab answers on 127.0.0.1 and not on your network addresses (as in Task 1).</td></tr><tr><td><code>scripts/baseline.js</code></td><td>Records and checks SHA-256 fingerprints of the target files (as in Task 1).</td></tr><tr><td><code>guides/test-cards.md</code></td><td>18 test cards: why, safe method, enough proof, OWASP category and usual fix.</td></tr><tr><td><code>guides/severity-and-impact.md</code></td><td>Likelihood x impact, severity bands, business impact for a college, root causes.</td></tr><tr><td><code>guides/proof-tests.md</code></td><td>How to turn each finding into a test that fails now and passes after the fix.</td></tr><tr><td><code>findings-workbook.xlsx</code></td><td>Test log for every card, findings with automatic severity, OWASP coverage and a summary chart.</td></tr><tr><td><code>templates/proofs.test.js</code></td><td>The proof-test file to copy into practice-target/test/.</td></tr><tr><td><code>templates/web-testing-findings.docx</code></td><td>The findings report: scope, method, findings table, details, tested-and-not-confirmed, limits.</td></tr><tr><td><code>examples/example-findings.md</code></td><td>Three complete findings from a different app (Shelfwise).</td></tr><tr><td><code>how-to-submit.md</code></td><td>What goes in the repository and the one link you submit.</td></tr><tr><td><code>checklist.md</code></td><td>Tick these off before you submit.</td></tr></table>
+<h2>Start here: your first hour</h2>
+<ol><li>Run <code>node scripts/check-isolation.js 4871</code>, then <code>node scripts/baseline.js save practice-target</code> to record the files you are about to test.</li><li>Read <code>guides/test-cards.md</code>; open <code>findings-workbook.xlsx</code> on the Test log sheet.</li><li>Test card by card against your Task 2 inventory; record every result.</li><li>For each confirmed finding: severity with reasons (<code>guides/severity-and-impact.md</code>), impact, cause, fix.</li><li>Write the proof tests (<code>guides/proof-tests.md</code>), then the findings report from the template.</li></ol>
+<h2>Passing checklist</h2>
+<p>The reviewer checks each of these. Tick them off before you submit.</p>
+<ul class="checklist"><li>Test authentication, access control, input handling, and security headers.</li><li>Capture minimal proof for confirmed findings in the local lab.</li><li>Explain business impact and root cause for each issue.</li><li>Put your work and a short explanation in one public or view-only link.</li></ul>
+<h2>What strong work looks like</h2>
+<ul><li>Every card in the four areas tested, with results including "not vulnerable".</li><li>Minimal, harmless, redacted proof.</li><li>Severity with reasons; business impact a principal understands.</li><li>Root causes that explain sibling bugs.</li><li>A failing proof test per finding.</li></ul>
+<h2>Common mistakes</h2>
+<ul><li>Script payloads or system files where a harmless marker or a project file proves the point.</li><li>Password lists or more than 10 attempts per account.</li><li>Severity copied from a scanner without reasons.</li><li>Screenshots with full cookies or other accounts' details.</li><li>Fixing things now (that is Task 4) and losing the "before" evidence.</li></ul>
+<h2>Free tools that work for this task</h2><p>Browser developer tools, curl, Optional: OWASP ZAP (manual request editor), Node.js 22 LTS for the proof tests, Google Docs or Word (export to PDF).</p>
+<h2>What to submit</h2>
+<div class="submit"><p><strong>Deliverable:</strong> Sanitized findings table with severity, evidence, cause, and remediation.</p><p>Submit one public or view-only link. Put supporting files in the same repository, folder, or project page so one link is enough.</p>
+<p>Videos go on Google Drive shared as &ldquo;Anyone with the link&rdquo;. YouTube links are not accepted.</p></div>
+<footer><p>Every person, company, product and number in this pack is fictional and made by EdVyro for practice.
+You may use these files in your submission and your portfolio. Online guide for this task:
+<a href="https://edvyro.in/datasets/task-kits/ethical-hacking-task-3.html">https://edvyro.in/datasets/task-kits/ethical-hacking-task-3.html</a></p><p>Track icon: Solar Icons by 480 Design, CC BY 4.0.</p></footer>
+</article></main></body></html>

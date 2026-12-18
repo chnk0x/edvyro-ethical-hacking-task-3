@@ -1,0 +1,393 @@
+✖ F-01 AUTH-1 login errors should be identical (51.220405ms)
+✖ F-02 AUTH-2 repeated failed logins should trigger a limit (22.832778ms)
+✖ F-03 AUTH-3 source should not contain a hardcoded default password (0.832291ms)
+✖ F-04 AUTH-4 session cookie should have security flags (2.658026ms)
+✖ F-05 AUTH-5 forged Base64 identity should not authenticate (3.2733ms)
+✖ F-06 ACC-1 student should not access another user profile (6.51647ms)
+✖ F-07 ACC-2 student should not access admin export (3.360655ms)
+✖ F-08 ACC-3 profile update should reject role changes (2.942669ms)
+✖ F-09 ACC-4 external redirect should be rejected (2.592163ms)
+✖ F-10 INP-1 search output should escape HTML (3.37612ms)
+✖ F-11 INP-2 stored comments should escape HTML (4.154657ms)
+✖ F-12 INP-3 file access should reject traversal (2.397165ms)
+✖ F-13 INP-4 Markdown should reject javascript links (3.969342ms)
+✖ F-14 INP-5 malformed JSON should return a safe client error (1.978595ms)
+✖ F-15 HDR-1 security response headers should be present (1.422721ms)
+✖ F-16 HDR-2 untrusted origins should not receive credentialed CORS access (1.652147ms)
+✖ F-17 HDR-3 debug configuration should not be public (1.35026ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 0
+ℹ fail 17
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 233.425163
+
+✖ failing tests:
+
+test at test/proofs.test.js:56:1
+✖ F-01 AUTH-1 login errors should be identical (51.220405ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+  
+  + '{"error":"Wrong password."}'
+  - '{"error":"No account with that email."}'
+               ^
+  
+      at TestContext.<anonymous> ([REDACTED_PATH]:67:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:387:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"error":"Wrong password."}',
+    expected: '{"error":"No account with that email."}',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:70:1
+✖ F-02 AUTH-2 repeated failed logins should trigger a limit (22.832778ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to: 200
+      at TestContext.<anonymous> ([REDACTED_PATH]:79:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 200,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:82:1
+✖ F-03 AUTH-3 source should not contain a hardcoded default password (0.832291ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /password\s*:\s*['"][^'"]+['"]/i. Input:
+  
+  "'use strict';\n" +
+    '// Seed data for the Vidyanta Notice Board. Every person, number and notice is fictional.\n' +
+    '// The phone numbers start with 0 after +91, so they cannot belong to anyone.\n' +
+    'const users = [\n' +
+    "  { id: 1, email: '[REDACTED_EMAIL]', name: 'Portal Admin', role: 'admin', password: '[REDACTED]', phone: '[REDACTED_PHONE]' },\n" +
+    "  { id: 2, email: '[REDACTED_EMAIL]', name: 'Meera Iyer', role: 'faculty', password: '[REDACTED]', phone: '[REDACTED_PHONE]' },\n" +
+    "  { id: 3, email: '[REDACTED_EMAIL]', name: 'Rohan Das', role: 'student', password: '[REDACTED]', phone: '[REDACTED_PHONE]' },\n" +
+    "  { id: 4, email: '[REDACTED_EMAIL]', name: 'Fatima Shaikh', role: 'student', password: '[REDACTED]', phone: '[REDACTED_PHONE]' },\n" +
+    '];\n' +
+    '\n' +
+    'const notices = [\n' +
+    '  {\n' +
+    '    id: 1,\n' +
+    "    title: 'Mid-semester exam timetable',\n" +
+    "    body: 'The timetable is in [the files area](/files?name=timetable-dec.txt).\\n\\nCheck your **room number** before the first paper.',\n" +
+    '    author: 2,\n' +
+    "    created: '2026-11-20',\n" +
+    '  },\n' +
+    '  {\n' +
+    '    id: 2,\n' +
+    "    title: 'Library hours during exams',\n" +
+    "    body: 'The library stays open until **9 pm** from 1 to 19 December. Silent zones are on the first floor.',\n" +
+    '    author: 1,\n' +
+    "    created: '2026-11-24',\n" +
+    '  },\n' +
+    '  {\n' +
+    '    id: 3,\n' +
+    "    title: 'Exam rules',\n" +
+    "    body: 'Read the [exam rules](/files?name=exam-rules.txt) before your first paper. *Phones stay in your bag.*',\n" +
+    '    author: 2,\n' +
+    "    created: '2026-11-26',\n" +
+    '  },\n' +
+    '];\n' +
+    '\n' +
+    'const comments = [\n' +
+    "  { id: 1, noticeId: 1, author: 3, text: 'Thanks for sharing. Is room 204 in the old block?', created: '2026-11-21' },\n" +
+    "  { id: 2, noticeId: 1, author: 2, text: 'Yes, first floor of the old block.', created: '2026-11-21' },\n" +
+    '];\n' +
+    '\n' +
+    'module.exports = { users, notices, comments };\n'
+  
+      at TestContext.<anonymous> ([REDACTED_PATH]:84:10)
+      at Test.runInAsyncScope (node:async_hooks:227:14)
+      at Test.run (node:internal/test_runner/test:1402:25)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: "'use strict';\n// Seed data for the Vidyanta Notice Board. Every person, number and notice is fictional.\n// The phone numbers start with 0 after +91, so they cannot belong to anyone.\nconst users = [\n  { id: 1, email: '[REDACTED_EMAIL]', name: 'Portal Admin', role: 'admin', password: '[REDACTED]', phone: '[REDACTED_PHONE]' },\n  { id: 2, email: '[REDACTED_EMAIL]', name: 'Meera Iyer', role: 'faculty', password: '[REDACTED]', phone: '[REDACTED_PHONE]' },\n  { id: 3, email: '[REDACTED_EMAIL]', name: 'Rohan Das', role: 'student', password: '[REDACTED]', phone: '[REDACTED_PHONE]' },\n  { id: 4, email: '[REDACTED_EMAIL]', name: 'Fatima Shaikh', role: 'student', password: '[REDACTED]', phone: '[REDACTED_PHONE]' },\n];\n\nconst notices = [\n  {\n    id: 1,\n    title: 'Mid-semester exam timetable',\n    body: 'The timetable is in [the files area](/files?name=timetable-dec.txt).\\n\\nCheck your **room number** before the first paper.',\n    author: 2,\n    created: '2026-11-20',\n  },\n  {\n    id: 2,\n    title: 'Library hours during exams',\n    body: 'The library stays open until **9 pm** from 1 to 19 December. Silent zones are on the first floor.',\n    author: 1,\n    created: '2026-11-24',\n  },\n  {\n    id: 3,\n    title: 'Exam rules',\n    body: 'Read the [exam rules](/files?name=exam-rules.txt) before your first paper. *Phones stay in your bag.*',\n    author: 2,\n    created: '2026-11-26',\n  },\n];\n\nconst comments = [\n  { id: 1, noticeId: 1, author: 3, text: 'Thanks for sharing. Is room 204 in the old block?', created: '2026-11-21' },\n  { id: 2, noticeId: 1, author: 2, text: 'Yes, first floor of the old block.', created: '2026-11-21' },\n];\n\nmodule.exports = { users, notices, comments };\n",
+    expected: /password\s*:\s*['"][^'"]+['"]/i,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:87:1
+✖ F-04 AUTH-4 session cookie should have security flags (2.658026ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /httponly/i. Input:
+  
+  'session=[REDACTED]; Path=/'
+  
+      at TestContext.<anonymous> ([REDACTED_PATH]:90:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'session=[REDACTED]; Path=/',
+    expected: /httponly/i,
+    operator: 'match',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:94:1
+✖ F-05 AUTH-5 forged Base64 identity should not authenticate (3.2733ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /Test Admin/. Input:
+  
+  '{"id":1,"name":"Test Admin","email":"[REDACTED_EMAIL]","role":"admin"}'
+  
+      at TestContext.<anonymous> ([REDACTED_PATH]:99:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"id":1,"name":"Test Admin","email":"[REDACTED_EMAIL]","role":"admin"}',
+    expected: /Test Admin/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:102:1
+✖ F-06 ACC-1 student should not access another user profile (6.51647ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok([403, 404].includes(result.status))
+  
+      at TestContext.<anonymous> ([REDACTED_PATH]:107:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:110:1
+✖ F-07 ACC-2 student should not access admin export (3.360655ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok([403, 404].includes(result.status))
+  
+      at TestContext.<anonymous> ([REDACTED_PATH]:115:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:118:1
+✖ F-08 ACC-3 profile update should reject role changes (2.942669ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /"role"\s*:\s*"admin"/. Input:
+  
+  '{"id":2,"name":"Test Student","role":"admin"}'
+  
+      at TestContext.<anonymous> ([REDACTED_PATH]:128:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '{"id":2,"name":"Test Student","role":"admin"}',
+    expected: /"role"\s*:\s*"admin"/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:131:1
+✖ F-09 ACC-4 external redirect should be rejected (2.592163ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to:
+  
+  'https://example.invalid'
+      at TestContext.<anonymous> ([REDACTED_PATH]:133:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'https://example.invalid',
+    expected: 'https://example.invalid',
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:136:1
+✖ F-10 INP-1 search output should escape HTML (3.37612ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /<b>marker<\/b>/. Input:
+  
+  '<!doctype html>\n' +
+    '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n' +
+    '<title>Search | Vidyanta Notice Board</title><link rel="stylesheet" href="/style.css"></head>\n' +
+    '<body><header><a class="brand" href="/">Vidyanta Notice Board</a>\n' +
+    '<form class="search" action="/search" role="search"><input name="q" placeholder="Search notices" aria-label="Search notices"><button>Search</button></form>\n' +
+    '<nav><a href="/login">Log in</a></nav></header>\n' +
+    '<main><h1>Search</h1><p>0 result(s) for <b><b>marker</b></b></p><p>No notices found.</p></main>\n' +
+    '<footer>Practice target made by EdVyro. Every person and notice is fictional. Run it only on your own computer.</footer>\n' +
+    '</body></html>'
+  
+      at TestContext.<anonymous> ([REDACTED_PATH]:138:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<title>Search | Vidyanta Notice Board</title><link rel="stylesheet" href="/style.css"></head>\n<body><header><a class="brand" href="/">Vidyanta Notice Board</a>\n<form class="search" action="/search" role="search"><input name="q" placeholder="Search notices" aria-label="Search notices"><button>Search</button></form>\n<nav><a href="/login">Log in</a></nav></header>\n<main><h1>Search</h1><p>0 result(s) for <b><b>marker</b></b></p><p>No notices found.</p></main>\n<footer>Practice target made by EdVyro. Every person and notice is fictional. Run it only on your own computer.</footer>\n</body></html>',
+    expected: /<b>marker<\/b>/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:141:1
+✖ F-11 INP-2 stored comments should escape HTML (4.154657ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /<b>proof-marker<\/b>/. Input:
+  
+  '<!doctype html>\n' +
+    '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n' +
+    '<title>Test notice | Vidyanta Notice Board</title><link rel="stylesheet" href="/style.css"></head>\n' +
+    '<body><header><a class="brand" href="/">Vidyanta Notice Board</a>\n' +
+    '<form class="search" action="/search" role="search"><input name="q" placeholder="Search notices" aria-label="Search notices"><button>Search</button></form>\n' +
+    '<nav><a href="/login">Log in</a></nav></header>\n' +
+    '<main><article><h1>Test notice</h1><time>2026-12-18</time><p>Test body</p></article>\n' +
+    '<section><h2>Comments</h2><ul class="comments"><li><strong>Test Student</strong> <time>2026-12-18</time><p><b>proof-marker</b></p></li></ul><p><a href="/login">Log in</a> to comment.</p></section></main>\n' +
+    '<footer>Practice target made by EdVyro. Every person and notice is fictional. Run it only on your own computer.</footer>\n' +
+    '</body></html>'
+  
+      at TestContext.<anonymous> ([REDACTED_PATH]:152:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<title>Test notice | Vidyanta Notice Board</title><link rel="stylesheet" href="/style.css"></head>\n<body><header><a class="brand" href="/">Vidyanta Notice Board</a>\n<form class="search" action="/search" role="search"><input name="q" placeholder="Search notices" aria-label="Search notices"><button>Search</button></form>\n<nav><a href="/login">Log in</a></nav></header>\n<main><article><h1>Test notice</h1><time>2026-12-18</time><p>Test body</p></article>\n<section><h2>Comments</h2><ul class="comments"><li><strong>Test Student</strong> <time>2026-12-18</time><p><b>proof-marker</b></p></li></ul><p><a href="/login">Log in</a> to comment.</p></section></main>\n<footer>Practice target made by EdVyro. Every person and notice is fictional. Run it only on your own computer.</footer>\n</body></html>',
+    expected: /<b>proof-marker<\/b>/,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:155:1
+✖ F-12 INP-3 file access should reject traversal (2.397165ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok([400, 403, 404].includes(result.status))
+  
+      at TestContext.<anonymous> ([REDACTED_PATH]:157:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:160:1
+✖ F-13 INP-4 Markdown should reject javascript links (3.969342ms)
+  AssertionError [ERR_ASSERTION]: The input was expected to not match the regular expression /href=["']javascript:/i. Input:
+  
+  '<!doctype html>\n' +
+    '<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n' +
+    '<title>Proof notice | Vidyanta Notice Board</title><link rel="stylesheet" href="/style.css"></head>\n' +
+    '<body><header><a class="brand" href="/">Vidyanta Notice Board</a>\n' +
+    '<form class="search" action="/search" role="search"><input name="q" placeholder="Search notices" aria-label="Search notices"><button>Search</button></form>\n' +
+    '<nav><span>Test Faculty &middot; faculty</span> <a href="/logout">Log out</a></nav></header>\n' +
+    '<main><article><h1>Proof notice</h1><time>2026-12-18</time><p><a href="javascript:void(0">proof link</a>)</p></article>\n' +
+    '<section><h2>Comments</h2><ul class="comments"><li>No comments yet.</li></ul><form method="post" action="/notices/2/comments"><label for="text">Add a comment</label>\n' +
+    '<textarea id="text" name="text" rows="3" maxlength="500"></textarea><button>Post comment</button></form></section></main>\n' +
+    '<footer>Practice target made by EdVyro. Every person and notice is fictional. Run it only on your own computer.</footer>\n' +
+    '</body></html>'
+  
+      at TestContext.<anonymous> ([REDACTED_PATH]:181:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: '<!doctype html>\n<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">\n<title>Proof notice | Vidyanta Notice Board</title><link rel="stylesheet" href="/style.css"></head>\n<body><header><a class="brand" href="/">Vidyanta Notice Board</a>\n<form class="search" action="/search" role="search"><input name="q" placeholder="Search notices" aria-label="Search notices"><button>Search</button></form>\n<nav><span>Test Faculty &middot; faculty</span> <a href="/logout">Log out</a></nav></header>\n<main><article><h1>Proof notice</h1><time>2026-12-18</time><p><a href="javascript:void(0">proof link</a>)</p></article>\n<section><h2>Comments</h2><ul class="comments"><li>No comments yet.</li></ul><form method="post" action="/notices/2/comments"><label for="text">Add a comment</label>\n<textarea id="text" name="text" rows="3" maxlength="500"></textarea><button>Post comment</button></form></section></main>\n<footer>Practice target made by EdVyro. Every person and notice is fictional. Run it only on your own computer.</footer>\n</body></html>',
+    expected: /href=["']javascript:/i,
+    operator: 'doesNotMatch',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:184:1
+✖ F-14 INP-5 malformed JSON should return a safe client error (1.978595ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  500 !== 400
+  
+      at TestContext.<anonymous> ([REDACTED_PATH]:190:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 500,
+    expected: 400,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:194:1
+✖ F-15 HDR-1 security response headers should be present (1.422721ms)
+  AssertionError [ERR_ASSERTION]: Missing content-security-policy
+      at TestContext.<anonymous> ([REDACTED_PATH]:201:12)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:205:1
+✖ F-16 HDR-2 untrusted origins should not receive credentialed CORS access (1.652147ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(
+  
+      at TestContext.<anonymous> ([REDACTED_PATH]:209:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at test/proofs.test.js:215:1
+✖ F-17 HDR-3 debug configuration should not be public (1.35026ms)
+  AssertionError [ERR_ASSERTION]: Expected "actual" to be strictly unequal to: 200
+      at TestContext.<anonymous> ([REDACTED_PATH]:217:10)
+      at process.processTicksAndRejections (node:internal/process/task_queues:104:5)
+      at async Test.run (node:internal/test_runner/test:1409:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:974:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 200,
+    expected: 200,
+    operator: 'notStrictEqual',
+    diff: 'simple'
+  }

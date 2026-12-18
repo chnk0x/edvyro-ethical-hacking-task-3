@@ -1,0 +1,4 @@
+F-16 | Redacted lab evidence summary
+Target: http://127.0.0.1:4871
+Observation: A request with an untrusted Origin received a reflected Access-Control-Allow-Origin value together with Access-Control-Allow-Credentials: true.
+Source: evidence/proofs-before.txt and recorded lab observations

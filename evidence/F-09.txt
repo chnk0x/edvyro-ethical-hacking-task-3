@@ -1,0 +1,4 @@
+F-09 | Redacted lab evidence summary
+Target: http://127.0.0.1:4871
+Observation: GET /go?to=https://example.com returned HTTP 302 with an external Location header.
+Source: evidence/proofs-before.txt and recorded lab observations
